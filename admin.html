@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaberPlus | لوحة الإدارة</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<style>
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#080e1b}
+.login-card{width:100%;max-width:390px;background:#101c30;border:1px solid #1d2e49;border-radius:18px;padding:28px;color:#edf3ff}
+.login-card h2{margin-top:0;color:#37d9ff}
+.login-card input{width:100%;padding:14px;margin:9px 0 16px;border-radius:9px;border:1px solid #2b3d59;background:#111f34;color:white;box-sizing:border-box}
+.login-card button{width:100%;padding:14px;background:linear-gradient(100deg,#10bfe9,#2878f0);color:white;border:0;border-radius:9px;font-weight:bold}
+#loginMessage{color:#ff9bad;font-size:13px;line-height:1.7}
+</style>
+<section id="loginScreen">
+ <div class="login-card">
+  <h2>SABERPLUS</h2>
+  <h3>تسجيل دخول المدير</h3>
+  <form id="loginForm">
+   <label>البريد الإلكتروني</label>
+   <input id="loginEmail" type="email" required autocomplete="username">
+   <label>كلمة المرور</label>
+   <input id="loginPassword" type="password" required autocomplete="current-password">
+   <button type="submit">تسجيل الدخول</button>
+  </form>
+  <p id="loginMessage">سجّل الدخول بحسابك.</p>
+ </div>
+</section>
+
+<div class="layout" id="adminLayout" style="display:none">
+<aside class="sidebar">
+  <div class="brand"><span>✦</span> SABERPLUS</div>
+  <p class="side-label">القائمة الرئيسية</p>
+  <a class="active" href="#dashboard">▦ لوحة التحكم</a>
+  <a href="#products">▣ المنتجات</a>
+  <div class="side-bottom">متجر مستقل<br><b>SABERPLUS</b></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div><small>مرحباً بك في</small><h2>لوحة الإدارة</h2></div>
+    <div class="admin-avatar">SP</div>
+  </header>
+
+  <section id="dashboard">
+    <div class="welcome">
+      <div><span>لوحة تحكم المتجر</span><h1>أهلاً بك في SaberPlus 👋</h1>
+      <p>تحكم في منتجات متجرك وأسعارها من مكان واحد.</p></div>
+      <div class="welcome-icon">✦</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>إجمالي المنتجات</span><strong id="count">0</strong><small>منتج في المتجر</small></div>
+      <div class="stat"><span>مجموع الأسعار</span><strong id="total">0 دج</strong><small>قيمة أسعار المنتجات</small></div>
+      <div class="stat"><span>حالة اللوحة</span><strong class="online">نشطة</strong><small>الحفظ المحلي مفعّل</small></div>
+    </div>
+  </section>
+
+  <section id="products" class="products-section">
+    <div class="section-head"><div><h2>إدارة المنتجات</h2><p>أضف منتجاتك أو عدّل معلوماتها.</p></div>
+      <button class="add-btn" onclick="newProduct()">＋ إضافة منتج</button>
+    </div>
+
+    <div class="editor" id="editor">
+      <h3 id="formTitle">إضافة منتج جديد</h3>
+      <input type="hidden" id="editId">
+      <div class="fields">
+        <label>اسم المنتج<input id="name" placeholder="مثال: 110 جوهرة"></label>
+        <label>التصنيف<select id="category"><option>جواهر</option><option>رقصات</option><option>ملابس وسكنات</option><option>أخرى</option></select></label>
+        <label>السعر الحالي بالدينار<input id="price" type="number" min="0" placeholder="مثال: 500"></label>
+        <label>السعر الأصلي قبل التخفيض<input id="originalPrice" type="number" min="0" placeholder="اختياري"></label>
+        <label>حالة المنتج<select id="availability"><option value="true">متوفر</option><option value="false">غير متوفر</option></select></label>
+        <label class="description-field">وصف المنتج<textarea id="description" rows="3" placeholder="اكتب وصفاً مختصراً للمنتج"></textarea></label>
+        <label>صورة المنتج من الهاتف
+<input id="photoFile" type="file" accept="image/*" onchange="previewPhoto()">
+<img id="photoPreview" style="display:none;width:100px;height:100px;object-fit:cover;border-radius:12px;margin-top:10px">
+</label>
+      </div>
+      <div class="form-actions">
+        <button class="save-btn" onclick="saveProduct()">حفظ المنتج</button>
+        <button class="cancel-btn" onclick="closeEditor()">إلغاء</button>
+      </div>
+      <p id="message"></p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>التوفر</th><th>الإجراءات</th></tr></thead>
+        <tbody id="productList"></tbody>
+      </table>
+      <div id="empty" class="empty">لا توجد منتجات حالياً. أضف أول منتج من الأعلى.</div>
+    </div>
+  </section>
+  <footer>© 2026 SaberPlus — متجر مستقل غير تابع لشركة Garena.</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

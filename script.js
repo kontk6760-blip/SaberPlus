@@ -1,5 +1,5 @@
 const KEY='saberplus_products';
-const WHATSAPP_NUMBER='213779382959';
+const WHATSAPP_NUMBER=window.SABERPLUS_WHATSAPP;;
 let cart=[];
 let cachedProducts=[];
 const $=id=>document.getElementById(id);

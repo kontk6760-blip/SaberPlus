@@ -119,3 +119,29 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .about{display:block}
  .about-symbol{margin-bottom:25px}
 }
+
+
+/* Floating WhatsApp contact button */
+.whatsapp-float{
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  z-index:9999;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:13px 18px;
+  border-radius:30px;
+  background:#168b55;
+  color:#fff;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 5px 22px #0006;
+  transition:transform .2s,background .2s;
+}
+.whatsapp-float:hover{
+  transform:translateY(-3px);
+  background:#117747;
+}

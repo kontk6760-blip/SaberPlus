@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://kontk6760-blip.github.io/SaberPlus/sitemap.xml

@@ -30,6 +30,23 @@ async function loadProduct() {
     ? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}">`
     : '🎮';
 
+  const contactHref = document.querySelector('.whatsapp-float')?.href;
+  let inquiryButton = '';
+
+  if (contactHref) {
+    const inquiryUrl = new URL(contactHref);
+    inquiryUrl.searchParams.set(
+      'text',
+      `السلام عليكم، أريد الاستفسار عن المنتج: ${p.name}، السعر: ${p.price} دج.`
+    );
+    inquiryButton = `
+      <a class="product-whatsapp-btn"
+         href="${safe(inquiryUrl.toString())}"
+         target="_blank" rel="noopener noreferrer">
+         استفسر عن هذا المنتج عبر واتساب
+      </a>`;
+  }
+
   app.innerHTML = `
     <div class="detail-card">
       <div class="detail-image">${img}</div>
@@ -41,6 +58,7 @@ async function loadProduct() {
         <p class="${available?'stock-in':'stock-out'}">${available?'متوفر':'غير متوفر حالياً'}</p>
         ${sale ? `<p class="old-price">${Number(p.original_price).toLocaleString('ar-DZ')} دج</p>`:''}
         <strong class="detail-price">${Number(p.price).toLocaleString('ar-DZ')} دج</strong>
+        ${inquiryButton}
         <p><a class="back-link" href="index.html">العودة إلى المتجر</a></p>
       </div>
     </div>`;

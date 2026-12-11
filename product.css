@@ -220,3 +220,34 @@ body > footer p {
     font-size: 25px;
   }
 }
+
+
+/* Product WhatsApp inquiry button */
+.product-whatsapp-btn {
+  display: flex;
+  width: 100%;
+  max-width: 390px;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 13px 18px;
+  margin: 15px 0 20px;
+  border-radius: 12px;
+  background: #168b50;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 900;
+  transition: background .2s, transform .2s;
+}
+
+.product-whatsapp-btn:hover {
+  background: #117443;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+  .product-whatsapp-btn {
+    max-width: 100%;
+  }
+}

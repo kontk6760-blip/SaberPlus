@@ -228,6 +228,12 @@ const orderStatusNames = {
   cancelled: 'ملغى'
 };
 
+const paymentStatusNames = {
+  pending: 'قيد الانتظار',
+  confirmed: 'تم التحقق من الدفع',
+  rejected: 'مرفوض'
+};
+
 function showAdminSection(section) {
   const sections = ['dashboard', 'products', 'orders'];
   sections.forEach(id => {
@@ -255,7 +261,7 @@ async function loadAdminOrders() {
   try {
     const { data, error } = await adminClient
       .from('orders')
-      .select('id,tracking_code,items,total,status,created_at')
+      .select('id,tracking_code,items,total,status,payment_status,created_at')
       .order('created_at', { ascending: false });
 
     if (error) throw error;
@@ -281,6 +287,7 @@ async function loadAdminOrders() {
         : '—';
 
       const status = orderStatusNames[order.status] ? order.status : 'new';
+      const paymentStatus = paymentStatusNames[order.payment_status] ? order.payment_status : 'pending';
 
       return `
         <tr>
@@ -296,6 +303,15 @@ async function loadAdminOrders() {
               onchange="updateOrderStatus('${safe(order.id)}',this.value)">
               ${Object.entries(orderStatusNames).map(([value,label]) =>
                 `<option value="${value}" ${status === value ? 'selected' : ''}>${label}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td>
+            <select class="order-status-select"
+              aria-label="تغيير حالة الدفع"
+              onchange="updatePaymentStatus('${safe(order.id)}',this.value)">
+              ${Object.entries(paymentStatusNames).map(([value,label]) =>
+                `<option value="${value}" ${paymentStatus === value ? 'selected' : ''}>${label}</option>`
               ).join('')}
             </select>
           </td>
@@ -337,9 +353,36 @@ async function updateOrderStatus(id, status) {
   }
 }
 
+async function updatePaymentStatus(id, paymentStatus) {
+  if (!Object.prototype.hasOwnProperty.call(paymentStatusNames, paymentStatus)) {
+    alert('حالة الدفع المختارة غير صحيحة.');
+    return;
+  }
+
+  const message = $('ordersMessage');
+  message.textContent = 'جارٍ تحديث حالة الدفع...';
+
+  try {
+    const { error } = await adminClient
+      .from('orders')
+      .update({ payment_status: paymentStatus })
+      .eq('id', id);
+
+    if (error) throw error;
+
+    message.textContent = 'تم تحديث حالة الدفع.';
+    await loadAdminOrders();
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'تعذر تحديث حالة الدفع: ' + (error.message || 'خطأ غير معروف');
+    await loadAdminOrders();
+  }
+}
+
 window.loadAdminOrders = loadAdminOrders;
 window.showAdminSection = showAdminSection;
 window.updateOrderStatus = updateOrderStatus;
+window.updatePaymentStatus = updatePaymentStatus;
 
 
 render();

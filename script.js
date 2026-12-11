@@ -333,6 +333,7 @@ async function sendCartInquiry(){
 
 window.addToCart=addToCart;
 window.showCart=showCart;
+window.sendCartInquiry=sendCartInquiry;
 
 window.addEventListener('DOMContentLoaded',()=>{
  loadProducts();

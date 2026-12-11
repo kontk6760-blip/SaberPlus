@@ -260,12 +260,14 @@ function renderCart(){
      <span>المجموع</span>
      <strong>${cartTotal().toLocaleString('ar-DZ')} دج</strong>
     </div>
-    <button class="cart-whatsapp" onclick="sendCartInquiry()" ${cart.length?'':'disabled'}>
+    <button type="button" class="cart-whatsapp" ${cart.length?'':'disabled'}>
      متابعة الاستفسار عبر واتساب
     </button>
     <p class="cart-disclaimer">هذه سلة استفسار تجريبية وليست عملية شراء أو دفع إلكتروني.</p>
    </div>
   </div>`;
+ const inquiryButton=modal.querySelector(".cart-whatsapp");
+ if(inquiryButton) inquiryButton.addEventListener("click",sendCartInquiry);
 }
 
 function changeCartQty(id,change){
@@ -292,7 +294,6 @@ function closeCart(){
 }
 
 async function sendCartInquiry(){
- alert("تم الضغط على زر الاستفسار");
  if(!cart.length)return;
  if(!WHATSAPP_NUMBER){
   alert('رقم التواصل غير مضبوط حالياً.');

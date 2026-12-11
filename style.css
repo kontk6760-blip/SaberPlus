@@ -915,3 +915,44 @@ button:disabled{opacity:.5}
  #dynamic-products .picture{height:125px}
  #dynamic-products .store-product .mainbtn{font-size:9px}
 }
+
+
+/* SaberPlus payment methods */
+.payment-methods{
+  max-width:360px;
+  margin:22px auto;
+  padding:16px;
+  border:1px solid #493238;
+  border-radius:14px;
+  background:#1b171a;
+}
+.payment-methods h3{
+  margin:0 0 12px;
+  color:#fff;
+  font-size:15px;
+}
+.payment-method-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
+  border:1px solid #493238;
+  border-radius:10px;
+  background:#100e11;
+}
+.payment-method-name{
+  color:#fff;
+  font-weight:700;
+  font-size:13px;
+}
+.payment-method-status{
+  color:#ffb36b;
+  font-size:11px;
+  white-space:nowrap;
+}
+.payment-methods>p{
+  margin:10px 0 0;
+  color:#b9abad;
+  font-size:11px;
+}

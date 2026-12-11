@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b16">
-<meta name="description" content="SaberPlus متجر رقمي مستقل لعالم الألعاب، اكتشف المنتجات والخدمات المتاحة بسهولة.">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="SaberPlus متجر رقمي مستقل. اكتشف المنتجات والخدمات المتاحة بسهولة.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="SaberPlus">
 <link rel="canonical" href="https://kontk6760-blip.github.io/SaberPlus/">
@@ -13,78 +13,125 @@
 <meta property="og:locale" content="ar_DZ">
 <meta property="og:site_name" content="SaberPlus">
 <meta property="og:title" content="SaberPlus | متجر الألعاب الرقمي">
-<meta property="og:description" content="اكتشف المنتجات والخدمات المتاحة في متجر SaberPlus المستقل.">
+<meta property="og:description" content="متجر رقمي مستقل لعشاق الألعاب.">
 <meta property="og:url" content="https://kontk6760-blip.github.io/SaberPlus/">
 <meta name="twitter:card" content="summary">
 <title>SaberPlus | متجر الألعاب الرقمي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261211">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="logo" href="#home"><span class="logo-icon">S</span><span>SABER<strong>PLUS</strong></span></a>
-  <nav>
+  <a class="logo" href="#home" aria-label="SaberPlus الرئيسية">
+    <span class="logo-icon">S+</span>
+    <span class="logo-name">SABER<span>PLUS</span></span>
+  </a>
+  <nav class="main-nav">
     <a href="#home">الرئيسية</a>
-    <a href="#products">المتجر</a>
-    <a href="#offers">عن المتجر</a>
+    <a href="#products">المنتجات</a>
+    <a href="#how">طريقة الطلب</a>
+    <a href="#about">عن المتجر</a>
   </nav>
-  <button class="cart-btn" onclick="showCart()">🛒 <b id="count">0</b></button>
+  <button class="cart-btn" onclick="showCart()" aria-label="سلة المنتجات">
+    <span>السلة</span> 🛒 <b id="count">0</b>
+  </button>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="eyebrow"><i></i> SABERPLUS DIGITAL STORE</span>
-    <h1>اكتشف عالماً<br>جديداً من <span>الألعاب</span></h1>
-    <p>تجربة تسوق رقمية عصرية، واجهة سهلة ومنتجات متنوعة في مكان واحد.</p>
-    <div class="hero-actions">
-      <a class="primary-btn" href="#products">اكتشف المتجر <span>←</span></a>
-      <a class="secondary-btn" href="#offers">اعرف المزيد</a>
+<main id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="hero-label"><i></i> SABERPLUS DIGITAL STORE</span>
+      <h1>كل ما تحتاجه<br>لعالم <span>الألعاب</span></h1>
+      <p>اكتشف المنتجات الرقمية المتاحة، تصفح بسهولة وتواصل معنا للاستفسار عن طلبك.</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="#products">اكتشف المنتجات <span>←</span></a>
+        <a class="outline-btn" href="#how">كيف تطلب؟</a>
+      </div>
+      <div class="independent-note">متجر مستقل بهوية SaberPlus الخاصة</div>
     </div>
-    <div class="hero-note"><span>✦</span> مرحباً بك في عالم SaberPlus</div>
-  </div>
-  <div class="hero-art">
-    <div class="orbit orbit-one"></div>
-    <div class="orbit orbit-two"></div>
-    <div class="hero-symbol">S<span>+</span></div>
-    <div class="floating-tag tag-top">✦ GAMING</div>
-    <div class="floating-tag tag-bottom">SABERPLUS</div>
-  </div>
-</section>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-circle circle-one"></div>
+      <div class="hero-circle circle-two"></div>
+      <div class="game-card">
+        <span class="game-card-top">SABERPLUS</span>
+        <div class="game-controller">🎮</div>
+        <strong>GAME STORE</strong>
+        <small>YOUR DIGITAL WORLD</small>
+      </div>
+      <span class="art-star star-one">✦</span>
+      <span class="art-star star-two">✧</span>
+    </div>
+  </section>
 
-<section class="features">
-  <div class="feature"><span>⚡</span><div><b>تجربة سهلة</b><small>تصفح بسيط وسريع</small></div></div>
-  <div class="feature"><span>🛡️</span><div><b>اهتمام بالأمان</b><small>حماية الحسابات والبيانات</small></div></div>
-  <div class="feature"><span>🎮</span><div><b>عالم الألعاب</b><small>منتجات رقمية متنوعة</small></div></div>
-</section>
+  <section class="quick-info">
+    <div class="info-item"><span class="info-icon">🎮</span><div><b>منتجات متنوعة</b><small>تصفح ما هو متاح</small></div></div>
+    <div class="info-item"><span class="info-icon">📱</span><div><b>متوافق مع الهاتف</b><small>تجربة سهلة وواضحة</small></div></div>
+    <div class="info-item"><span class="info-icon">💬</span><div><b>تواصل مباشر</b><small>للاستفسار عن المنتجات</small></div></div>
+  </section>
 
-<section class="store-section" id="products">
-  <div class="section-heading">
-    <div><span class="eyebrow">OUR COLLECTION</span><h2>اكتشف <span>منتجاتنا</span></h2><p>تصفح المنتجات المتاحة في متجرنا.</p></div>
-    <span class="section-mark">S+ / STORE</span>
-  </div>
-  <div class="cards">
-    <div class="empty-state">جاري تجهيز المتجر...</div>
-  </div>
-</section>
+  <section class="store-section" id="products">
+    <div class="section-title">
+      <div>
+        <span class="section-kicker">SABERPLUS COLLECTION</span>
+        <h2>المنتجات <span>المتاحة</span></h2>
+        <p>اختر المنتج لعرض تفاصيله والاستفسار عنه.</p>
+      </div>
+      <span class="section-number">01</span>
+    </div>
+  </section>
 
-<section class="about" id="offers">
-  <div class="about-symbol">S<span>+</span></div>
-  <div>
-    <span class="eyebrow">ABOUT SABERPLUS</span>
-    <h2>علامة مستقلة،<br><span>تجربة مختلفة.</span></h2>
-    <p>SaberPlus متجر مستقل قيد التطوير، نسعى لتقديم تجربة رقمية واضحة وسهلة لعشاق الألعاب.</p>
-    <a href="#products" class="text-link">تصفح المتجر ←</a>
+  <section class="how-section" id="how">
+    <div class="section-title">
+      <div>
+        <span class="section-kicker">HOW IT WORKS</span>
+        <h2>طريقة <span>الطلب</span></h2>
+        <p>خطوات بسيطة للاستفسار عن المنتجات.</p>
+      </div>
+      <span class="section-number">02</span>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-number">1</span>
+        <div class="step-icon">🛍️</div>
+        <h3>اختر المنتج</h3>
+        <p>تصفح المنتجات المنشورة في المتجر واختر ما تريد الاستفسار عنه.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-number">2</span>
+        <div class="step-icon">📋</div>
+        <h3>راجع التفاصيل</h3>
+        <p>اقرأ وصف المنتج وسعره وحالة توفره قبل التواصل.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-number">3</span>
+        <div class="step-icon">💬</div>
+        <h3>تواصل معنا</h3>
+        <p>راسل المتجر للاستفسار عن الطلب والتفاصيل المتاحة.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="about-mark">S<span>+</span></div>
+    <div class="about-copy">
+      <span class="section-kicker">ABOUT SABERPLUS</span>
+      <h2>تجربة رقمية<br><span>بهوية مستقلة</span></h2>
+      <p>SaberPlus متجر رقمي مستقل. نعمل على تقديم واجهة واضحة وسهلة لعرض المنتجات والتواصل بشأنها.</p>
+      <a href="contact.html" class="about-link">تواصل معنا ←</a>
+    </div>
+  </section>
+
+  <div class="independent-disclaimer">
+    SaberPlus متجر مستقل وغير تابع لشركة Garena أو لأي شركة ألعاب أخرى.
   </div>
-</section>
 </main>
 
-<footer>
-  <a class="logo" href="#home"><span class="logo-icon">S</span><span>SABER<strong>PLUS</strong></span></a>
-  <p>متجر مستقل غير تابع لشركة Garena أو لأي شركة ألعاب أخرى.</p>
+<footer class="footer">
+  <a class="logo footer-logo" href="#home"><span class="logo-icon">S+</span><span class="logo-name">SABER<span>PLUS</span></span></a>
+  <p>متجر رقمي مستقل لعشاق الألعاب.</p>
   <nav class="footer-links">
     <a href="contact.html">اتصل بنا</a>
     <a href="privacy.html">سياسة الخصوصية</a>
@@ -94,14 +141,16 @@
   <small>© 2026 SaberPlus. جميع الحقوق محفوظة.</small>
 </footer>
 
+<a class="whatsapp-float" href="https://wa.me/213779382959" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر WhatsApp">
+  <span class="wa-icon">◉</span> تواصل عبر واتساب
+</a>
+
+<script>
+const waLink = document.querySelector('.whatsapp-float');
+window.SABERPLUS_WHATSAPP = waLink ? waLink.href.split('/').pop().split('?')[0] : '';
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="script.js"></script>
-
-<a class="whatsapp-float" href="https://wa.me/213779382959" target="_blank"
-   rel="noopener noreferrer" aria-label="تواصل معنا عبر WhatsApp">
-   تواصل معنا عبر WhatsApp
-</a>
-
 </body>
 </html>

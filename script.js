@@ -1,5 +1,5 @@
 const KEY='saberplus_products';
-const WHATSAPP_NUMBER=window.SABERPLUS_WHATSAPP;;
+const WHATSAPP_NUMBER=window.SABERPLUS_WHATSAPP || '';
 let cart=[];
 let cachedProducts=[];
 const $=id=>document.getElementById(id);
@@ -66,6 +66,7 @@ function orderWhatsApp(id){
  const p=cachedProducts.find(x=>x.id===id);
  if(!p)return;
  if(p.available===false){alert('هذا المنتج غير متوفر حالياً.');return;}
+ if(!WHATSAPP_NUMBER){alert('رقم التواصل غير مضبوط حالياً.');return;}
  const message=`السلام عليكم، أريد الاستفسار عن المنتج التالي من متجر SaberPlus:\nالمنتج: ${p.name}\nالتصنيف: ${p.category}\nالسعر: ${Number(p.price).toLocaleString('ar-DZ')} دج`;
  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank');
 }

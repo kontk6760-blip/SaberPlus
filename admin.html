@@ -35,8 +35,9 @@
 <aside class="sidebar">
   <div class="brand"><span>✦</span> SABERPLUS</div>
   <p class="side-label">القائمة الرئيسية</p>
-  <a class="active" href="#dashboard">▦ لوحة التحكم</a>
-  <a href="#products">▣ المنتجات</a>
+  <a class="active" href="#dashboard" data-section="dashboard" onclick="showAdminSection('dashboard');return false;">▦ لوحة التحكم</a>
+  <a href="#products" data-section="products" onclick="showAdminSection('products');return false;">▣ المنتجات</a>
+  <a href="#orders" data-section="orders" onclick="showAdminSection('orders');return false;">▤ الاستفسارات</a>
   <div class="side-bottom">متجر مستقل<br><b>SABERPLUS</b></div>
 </aside>
 
@@ -95,6 +96,34 @@
       <div id="empty" class="empty">لا توجد منتجات حالياً. أضف أول منتج من الأعلى.</div>
     </div>
   </section>
+
+  <section id="orders" class="products-section orders-section" style="display:none">
+    <div class="section-head">
+      <div>
+        <h2>إدارة الاستفسارات</h2>
+        <p>عرض طلبات الاستفسار وتحديث حالتها.</p>
+      </div>
+      <button class="add-btn" onclick="loadAdminOrders()">تحديث القائمة</button>
+    </div>
+    <p id="ordersMessage" role="status">اضغط على تحديث القائمة لتحميل الاستفسارات.</p>
+    <div class="table-wrap">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>رقم التتبع</th>
+            <th>المنتجات</th>
+            <th>المجموع</th>
+            <th>التاريخ</th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+        <tbody id="orderList"></tbody>
+      </table>
+      <div id="ordersEmpty" class="empty" style="display:none">لا توجد استفسارات مسجلة حالياً.</div>
+    </div>
+    <p class="orders-note">هذه استفسارات وليست إثباتاً للدفع أو الشراء.</p>
+  </section>
+
   <footer>© 2026 SaberPlus — متجر مستقل غير تابع لشركة Garena.</footer>
 </main>
 </div>

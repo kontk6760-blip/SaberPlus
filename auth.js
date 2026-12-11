@@ -1,6 +1,4 @@
-window.authClient = window.supabase.createClient(
-  window.SUPABASE_URL, window.SUPABASE_KEY
-);
+window.authClient = window.saberClient;
 
 const loginForm = document.getElementById('loginForm');
 const loginMessage = document.getElementById('loginMessage');
@@ -21,6 +19,7 @@ async function verifyAdmin(user) {
   document.getElementById('adminLayout').style.display = 'flex';
 
   if (window.loadAdminProducts) await window.loadAdminProducts();
+  if (window.loadAdminOrders) await window.loadAdminOrders();
 }
 
 loginForm.addEventListener('submit', async event => {

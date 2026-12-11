@@ -1,6 +1,4 @@
-const adminClient = window.supabase.createClient(
-  window.SUPABASE_URL, window.SUPABASE_KEY
-);
+const adminClient = window.saberClient;
 let products = [];
 const $ = id => document.getElementById(id);
 
@@ -219,5 +217,129 @@ async function deleteProduct(id) {
   await loadAdminProducts();
   $('message').textContent = 'تم حذف المنتج.';
 }
+
+
+
+const orderStatusNames = {
+  new: 'جديد',
+  reviewing: 'قيد المراجعة',
+  confirmed: 'تم التأكيد',
+  completed: 'مكتمل',
+  cancelled: 'ملغى'
+};
+
+function showAdminSection(section) {
+  const sections = ['dashboard', 'products', 'orders'];
+  sections.forEach(id => {
+    const element = $(id);
+    if (element) element.style.display = id === section ? 'block' : 'none';
+  });
+
+  document.querySelectorAll('.sidebar a[data-section]').forEach(link => {
+    link.classList.toggle('active', link.dataset.section === section);
+  });
+
+  if (section === 'orders') loadAdminOrders();
+  window.location.hash = section;
+}
+
+async function loadAdminOrders() {
+  const message = $('ordersMessage');
+  const list = $('orderList');
+  const empty = $('ordersEmpty');
+
+  message.textContent = 'جارٍ تحميل الاستفسارات...';
+  list.innerHTML = '';
+  empty.style.display = 'none';
+
+  try {
+    const { data, error } = await adminClient
+      .from('orders')
+      .select('id,tracking_code,items,total,status,created_at')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    const orders = data || [];
+
+    if (!orders.length) {
+      empty.style.display = 'block';
+      message.textContent = 'تم تحميل القائمة.';
+      return;
+    }
+
+    list.innerHTML = orders.map(order => {
+      const items = Array.isArray(order.items) ? order.items : [];
+      const itemsHtml = items.map(item => {
+        const name = safe(item.name || item.product_name || item.id || 'منتج');
+        const qty = Math.max(0, Number(item.qty || item.quantity || 0));
+        return `<li>${name} × ${qty}</li>`;
+      }).join('');
+
+      const date = order.created_at
+        ? new Date(order.created_at).toLocaleString('ar-DZ')
+        : '—';
+
+      const status = orderStatusNames[order.status] ? order.status : 'new';
+
+      return `
+        <tr>
+          <td class="tracking-cell">
+            <code>${safe(order.tracking_code)}</code>
+          </td>
+          <td><ul class="order-items">${itemsHtml || '<li>لا توجد تفاصيل</li>'}</ul></td>
+          <td>${Number(order.total || 0).toLocaleString('ar-DZ')} دج</td>
+          <td>${safe(date)}</td>
+          <td>
+            <select class="order-status-select"
+              aria-label="تغيير حالة الاستفسار"
+              onchange="updateOrderStatus('${safe(order.id)}',this.value)">
+              ${Object.entries(orderStatusNames).map(([value,label]) =>
+                `<option value="${value}" ${status === value ? 'selected' : ''}>${label}</option>`
+              ).join('')}
+            </select>
+          </td>
+        </tr>`;
+    }).join('');
+
+    message.textContent = `عدد الاستفسارات: ${orders.length}`;
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'تعذر تحميل الاستفسارات: ' + (error.message || 'خطأ غير معروف');
+  }
+}
+
+async function updateOrderStatus(id, status) {
+  const allowed = ['new', 'reviewing', 'confirmed', 'completed', 'cancelled'];
+
+  if (!allowed.includes(status)) {
+    alert('الحالة المختارة غير صحيحة.');
+    return;
+  }
+
+  const message = $('ordersMessage');
+  message.textContent = 'جارٍ تحديث الحالة...';
+
+  try {
+    const { error } = await adminClient
+      .from('orders')
+      .update({ status })
+      .eq('id', id);
+
+    if (error) throw error;
+
+    message.textContent = 'تم تحديث حالة الاستفسار.';
+    await loadAdminOrders();
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'تعذر تحديث الحالة: ' + (error.message || 'خطأ غير معروف');
+    await loadAdminOrders();
+  }
+}
+
+window.loadAdminOrders = loadAdminOrders;
+window.showAdminSection = showAdminSection;
+window.updateOrderStatus = updateOrderStatus;
+
 
 render();

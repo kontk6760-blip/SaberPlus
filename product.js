@@ -26,9 +26,12 @@ async function loadProduct() {
 
   const available = p.available !== false;
   const sale = Number(p.original_price) > Number(p.price);
+  const discount = sale && Number(p.original_price) > 0
+    ? Math.round((1 - Number(p.price) / Number(p.original_price)) * 100)
+    : 0;
   const img = p.image_url
     ? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}">`
-    : '🎮';
+    : '<span class="product-placeholder">🎮</span>';
 
   const contactHref = document.querySelector('.whatsapp-float')?.href;
   let inquiryButton = '';
@@ -49,7 +52,7 @@ async function loadProduct() {
 
   app.innerHTML = `
     <div class="detail-card">
-      <div class="detail-image">${img}</div>
+      <div class="detail-image">${img}${sale ? `<span class="detail-sale-badge">خصم ${discount}%</span>` : ""}</div>
       <div class="detail-info">
         <small>SABERPLUS PRODUCT</small>
         <h1>${safe(p.name)}</h1>

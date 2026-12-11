@@ -194,3 +194,40 @@ body > footer p{margin:0}
  .detail-price{font-size:25px}
  .product-whatsapp-btn{max-width:100%}
 }
+
+/* ===== PREMIUM PRODUCT IMAGE AND DISCOUNT BADGE ===== */
+.detail-image{
+ position:relative;
+ isolation:isolate;
+ background:radial-gradient(circle at center,#493036 0%,#24191e 58%,#171417 100%);
+}
+.detail-image img{
+ position:relative;
+ z-index:1;
+}
+.product-placeholder{
+ font-size:110px;
+ filter:drop-shadow(0 12px 15px #0008);
+}
+.detail-sale-badge{
+ position:absolute;
+ z-index:2;
+ top:16px;
+ right:16px;
+ padding:10px 16px;
+ border-radius:10px;
+ background:linear-gradient(120deg,#ff7134,#df2019);
+ color:#fff;
+ font-size:15px;
+ font-weight:900;
+ box-shadow:0 5px 18px #0006;
+}
+@media(max-width:700px){
+ .product-placeholder{font-size:85px}
+ .detail-sale-badge{
+  top:12px;
+  right:12px;
+  padding:8px 12px;
+  font-size:12px;
+ }
+}

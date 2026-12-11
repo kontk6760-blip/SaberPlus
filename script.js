@@ -292,6 +292,7 @@ function closeCart(){
 }
 
 async function sendCartInquiry(){
+ alert("تم الضغط على زر الاستفسار");
  if(!cart.length)return;
  if(!WHATSAPP_NUMBER){
   alert('رقم التواصل غير مضبوط حالياً.');

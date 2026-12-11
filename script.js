@@ -267,7 +267,7 @@ function renderCart(){
    </div>
   </div>`;
  const inquiryButton=modal.querySelector(".cart-whatsapp");
- if(inquiryButton) inquiryButton.addEventListener("click",sendCartInquiry);
+ if(inquiryButton) inquiryButton.addEventListener("click",()=>{alert("الزر يستجيب للضغط");sendCartInquiry();});
 }
 
 function changeCartQty(id,change){

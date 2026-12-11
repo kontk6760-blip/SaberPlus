@@ -291,18 +291,44 @@ function closeCart(){
  document.body.classList.remove('cart-open');
 }
 
-function sendCartInquiry(){
+async function sendCartInquiry(){
  if(!cart.length)return;
  if(!WHATSAPP_NUMBER){
   alert('رقم التواصل غير مضبوط حالياً.');
   return;
  }
- const lines=cart.map(item=>{
-  const p=cachedProducts.find(x=>x.id===item.id);
-  return p?`- ${p.name} | الكمية: ${item.qty} | السعر: ${Number(p.price).toLocaleString('ar-DZ')} دج`:'';
- }).filter(Boolean);
- const message=`السلام عليكم، أريد الاستفسار عن المنتجات التالية من متجر SaberPlus:\n${lines.join('\n')}\nالمجموع: ${cartTotal().toLocaleString('ar-DZ')} دج`;
- window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank');
+ const button=document.querySelector('.cart-whatsapp');
+ if(button)button.disabled=true;
+ const pendingTab=window.open('about:blank','_blank');
+ try{
+  if(!window.saberClient)throw new Error('الاتصال بقاعدة البيانات غير جاهز.');
+  const {data:trackingCode,error}=await window.saberClient.rpc('submit_order',{
+   p_items:cart.map(item=>({id:item.id,qty:item.qty}))
+  });
+  if(error)throw error;
+  if(!trackingCode)throw new Error('لم يتم استلام رقم التتبع.');
+
+  const lines=cart.map(item=>{
+   const p=cachedProducts.find(x=>String(x.id)===String(item.id));
+   return p?`- ${p.name} | الكمية: ${item.qty} | السعر: ${Number(p.price).toLocaleString('ar-DZ')} دج`:'';
+  }).filter(Boolean);
+
+  const message=`السلام عليكم، أريد الاستفسار عن المنتجات التالية من متجر SaberPlus:\n${lines.join('\n')}\nالمجموع التقريبي: ${cartTotal().toLocaleString('ar-DZ')} دج\nرقم تتبع الاستفسار: ${trackingCode}\nهذا طلب استفسار وليس عملية دفع.`;
+  const whatsappUrl='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);
+
+  if(pendingTab){
+   pendingTab.location.href=whatsappUrl;
+  }else{
+   alert('تم إنشاء طلب الاستفسار. رقم التتبع الخاص بك:\n'+trackingCode+'\nاحتفظ به لتتبع الحالة.');
+   window.location.href=whatsappUrl;
+  }
+ }catch(error){
+  if(pendingTab)pendingTab.close();
+  console.error('تعذر إنشاء طلب الاستفسار:',error);
+  alert('تعذر إنشاء طلب الاستفسار: '+(error.message||'خطأ غير معروف'));
+ }finally{
+  if(button)button.disabled=false;
+ }
 }
 
 window.addToCart=addToCart;

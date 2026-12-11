@@ -69,8 +69,8 @@ async function loadProducts(){
  }
 }
 function orderWhatsApp(id){
- const p=cachedProducts.find(x=>x.id===id);
- if(!p)return;
+ const p=cachedProducts.find(x=>String(x.id)===String(id));
+ if(!p){alert('لم يتم العثور على المنتج. أعد تحميل الصفحة وانتظر ظهور المنتجات.');return;}
  if(p.available===false){alert('هذا المنتج غير متوفر حالياً.');return;}
  if(!WHATSAPP_NUMBER){alert('رقم التواصل غير مضبوط حالياً.');return;}
  const message=`السلام عليكم، أريد الاستفسار عن المنتج التالي من متجر SaberPlus:\nالمنتج: ${p.name}\nالتصنيف: ${p.category}\nالسعر: ${Number(p.price).toLocaleString('ar-DZ')} دج`;
@@ -94,8 +94,8 @@ function syncCartWithProducts(){
 }
 
 function addToCart(id){
- const p=cachedProducts.find(x=>x.id===id);
- if(!p)return;
+ const p=cachedProducts.find(x=>String(x.id)===String(id));
+ if(!p){alert('لم يتم العثور على المنتج. أعد تحميل الصفحة وانتظر ظهور المنتجات.');return;}
  if(p.available===false){
   alert('هذا المنتج غير متوفر حالياً.');
   return;
@@ -225,6 +225,9 @@ function sendCartInquiry(){
  const message=`السلام عليكم، أريد الاستفسار عن المنتجات التالية من متجر SaberPlus:\n${lines.join('\n')}\nالمجموع: ${cartTotal().toLocaleString('ar-DZ')} دج`;
  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank');
 }
+
+window.addToCart=addToCart;
+window.showCart=showCart;
 
 window.addEventListener('DOMContentLoaded',()=>{
  loadProducts();

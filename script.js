@@ -1,6 +1,10 @@
 const KEY='saberplus_products';
 const WHATSAPP_NUMBER=window.SABERPLUS_WHATSAPP || '';
 let cart=[];
+try {
+ cart=JSON.parse(localStorage.getItem('saberplus_cart') || '[]');
+ if(!Array.isArray(cart)) cart=[];
+} catch(e) { cart=[]; }
 let cachedProducts=[];
 const $=id=>document.getElementById(id);
 
@@ -39,6 +43,7 @@ async function loadProducts(){
    price:p.price,originalPrice:p.original_price,
    photo:p.image_url,available:p.available
   }));
+  syncCartWithProducts();
   if(!cachedProducts.length){
    area.innerHTML='<p>لا توجد منتجات منشورة حالياً.</p>';
    return;
@@ -54,6 +59,7 @@ async function loadProducts(){
     ${Number(p.originalPrice)>Number(p.price)?`<p class="old-price">${Number(p.originalPrice).toLocaleString('ar-DZ')} دج</p><span class="sale-badge">عرض خاص</span>`:''}
     <strong>${Number(p.price).toLocaleString('ar-DZ')} دج</strong>
     <a class="mainbtn" href="product.html?id=${encodeURIComponent(p.id)}">تفاصيل المنتج</a>
+    ${p.available===false?'':`<button class="mainbtn add-cart-btn" onclick="addToCart('${safe(p.id)}')">أضف إلى السلة 🛒</button>`}
     ${p.available===false?'<button class="mainbtn" disabled>غير متوفر</button>':`<button class="mainbtn whatsapp-btn" onclick="orderWhatsApp('${safe(p.id)}')">اطلب الآن عبر WhatsApp</button>`}
    </article>`;
   }).join('');
@@ -70,21 +76,156 @@ function orderWhatsApp(id){
  const message=`السلام عليكم، أريد الاستفسار عن المنتج التالي من متجر SaberPlus:\nالمنتج: ${p.name}\nالتصنيف: ${p.category}\nالسعر: ${Number(p.price).toLocaleString('ar-DZ')} دج`;
  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank');
 }
+
+function saveCart(){
+ try { localStorage.setItem('saberplus_cart',JSON.stringify(cart)); }
+ catch(e){ console.warn('تعذر حفظ السلة محلياً',e); }
+}
+
+function syncCartWithProducts(){
+ cart=cart.filter(item=>
+  item && cachedProducts.some(p=>p.id===item.id)
+ ).map(item=>({
+  id:item.id,
+  qty:Math.max(1,Math.min(99,Number(item.qty)||1))
+ }));
+ saveCart();
+ updateCart();
+}
+
 function addToCart(id){
  const p=cachedProducts.find(x=>x.id===id);
  if(!p)return;
- cart.push(p);updateCart();
- alert('تمت إضافة '+p.name+' إلى سلة العرض.');
+ if(p.available===false){
+  alert('هذا المنتج غير متوفر حالياً.');
+  return;
+ }
+ const existing=cart.find(item=>item.id===id);
+ if(existing){
+  existing.qty=Math.min(99,existing.qty+1);
+ }else{
+  cart.push({id,qty:1});
+ }
+ saveCart();
+ updateCart();
+ alert('تمت إضافة '+p.name+' إلى السلة.');
 }
+
 function updateCart(){
  const count=$('count');
- if(count)count.textContent=cart.length;
+ const total=cart.reduce((sum,item)=>sum+(Number(item.qty)||0),0);
+ if(count)count.textContent=total;
 }
+
+function cartTotal(){
+ return cart.reduce((sum,item)=>{
+  const p=cachedProducts.find(x=>x.id===item.id);
+  return sum+(p?Number(p.price||0)*item.qty:0);
+ },0);
+}
+
 function showCart(){
- if(!cart.length){alert('سلة العرض فارغة حالياً.');return;}
- const total=cart.reduce((s,p)=>s+Number(p.price||0),0);
- alert('عدد المنتجات: '+cart.length+'\nالمجموع: '+total.toLocaleString('ar-DZ')+' دج\n\nهذه سلة تجريبية وليست طلب شراء حقيقياً.');
+ let modal=document.getElementById('cartModal');
+ if(!modal){
+  modal=document.createElement('div');
+  modal.id='cartModal';
+  modal.className='cart-modal';
+  modal.setAttribute('role','dialog');
+  modal.setAttribute('aria-modal','true');
+  modal.setAttribute('aria-label','سلة المنتجات');
+  modal.onclick=e=>{if(e.target===modal)closeCart();};
+  document.body.appendChild(modal);
+ }
+ renderCart();
+ modal.classList.add('active');
+ document.body.classList.add('cart-open');
 }
+
+function renderCart(){
+ const modal=document.getElementById('cartModal');
+ if(!modal)return;
+
+ const rows=cart.map(item=>{
+  const p=cachedProducts.find(x=>x.id===item.id);
+  if(!p)return '';
+  const image=validImage(p.photo);
+  return `
+   <article class="cart-item">
+    <div class="cart-item-image">
+     ${image?`<img src="${safe(image)}" alt="${safe(p.name)}">`:'🎮'}
+    </div>
+    <div class="cart-item-info">
+     <h3>${safe(p.name)}</h3>
+     <strong>${Number(p.price).toLocaleString('ar-DZ')} دج</strong>
+     <div class="cart-quantity">
+      <button onclick="changeCartQty('${safe(p.id)}',-1)" aria-label="تقليل الكمية">−</button>
+      <span>${item.qty}</span>
+      <button onclick="changeCartQty('${safe(p.id)}',1)" aria-label="زيادة الكمية">+</button>
+     </div>
+    </div>
+    <button class="cart-remove" onclick="removeFromCart('${safe(p.id)}')" aria-label="حذف المنتج">حذف</button>
+   </article>`;
+ }).join('');
+
+ modal.innerHTML=`
+  <div class="cart-dialog">
+   <div class="cart-heading">
+    <h2>🛒 سلة مشترياتك</h2>
+    <button class="cart-close" onclick="closeCart()" aria-label="إغلاق">×</button>
+   </div>
+   <div class="cart-content">
+    ${rows || '<p class="cart-empty">السلة فارغة حالياً. أضف منتجاً للبدء.</p>'}
+   </div>
+   <div class="cart-summary">
+    <div class="cart-total">
+     <span>المجموع</span>
+     <strong>${cartTotal().toLocaleString('ar-DZ')} دج</strong>
+    </div>
+    <button class="cart-whatsapp" onclick="sendCartInquiry()" ${cart.length?'':'disabled'}>
+     متابعة الاستفسار عبر واتساب
+    </button>
+    <p class="cart-disclaimer">هذه سلة استفسار تجريبية وليست عملية شراء أو دفع إلكتروني.</p>
+   </div>
+  </div>`;
+}
+
+function changeCartQty(id,change){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty=Math.min(99,item.qty+change);
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ saveCart();
+ updateCart();
+ renderCart();
+}
+
+function removeFromCart(id){
+ cart=cart.filter(x=>x.id!==id);
+ saveCart();
+ updateCart();
+ renderCart();
+}
+
+function closeCart(){
+ const modal=document.getElementById('cartModal');
+ if(modal)modal.classList.remove('active');
+ document.body.classList.remove('cart-open');
+}
+
+function sendCartInquiry(){
+ if(!cart.length)return;
+ if(!WHATSAPP_NUMBER){
+  alert('رقم التواصل غير مضبوط حالياً.');
+  return;
+ }
+ const lines=cart.map(item=>{
+  const p=cachedProducts.find(x=>x.id===item.id);
+  return p?`- ${p.name} | الكمية: ${item.qty} | السعر: ${Number(p.price).toLocaleString('ar-DZ')} دج`:'';
+ }).filter(Boolean);
+ const message=`السلام عليكم، أريد الاستفسار عن المنتجات التالية من متجر SaberPlus:\n${lines.join('\n')}\nالمجموع: ${cartTotal().toLocaleString('ar-DZ')} دج`;
+ window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank');
+}
+
 window.addEventListener('DOMContentLoaded',()=>{
  loadProducts();
  updateCart();

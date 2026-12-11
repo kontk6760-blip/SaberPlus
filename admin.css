@@ -62,3 +62,43 @@ footer{text-align:center;color:#62758f;font-size:12px;padding:25px}
 .order-items{margin:0;padding-right:18px;line-height:1.9;color:#c6d5e9}
 .order-status-select{max-width:150px;padding:9px;border-radius:8px;border:1px solid #2b3d59;background:#111f34;color:#edf3ff}
 .orders-note{color:#91a4bf;font-size:12px;margin-top:18px}
+
+/* إصلاح القائمة الجانبية على الهاتف */
+@media(max-width:800px){
+  .sidebar{
+    width:150px;
+    padding:20px 9px;
+  }
+  .brand{
+    font-size:15px;
+    margin:5px 0 35px;
+    text-align:center;
+  }
+  .brand span{
+    font-size:22px;
+  }
+  .side-label{
+    font-size:11px;
+    text-align:right;
+    padding:0 5px;
+  }
+  .sidebar a{
+    display:block;
+    font-size:12px;
+    text-align:right;
+    padding:13px 8px;
+    white-space:nowrap;
+  }
+  .sidebar a:first-letter{
+    font-size:14px;
+  }
+  .side-bottom{
+    right:12px;
+    font-size:11px;
+  }
+  .main{
+    width:calc(100% - 150px);
+    margin-right:150px;
+    padding:18px 10px;
+  }
+}

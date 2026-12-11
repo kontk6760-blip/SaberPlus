@@ -158,3 +158,64 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .footer-links{gap:12px}
  .whatsapp-float{right:12px;bottom:13px;padding:10px 14px;font-size:11px}
 }
+
+/* Mobile header refinement */
+@media(max-width:760px){
+ .topbar{
+   height:auto !important;
+   min-height:64px;
+   padding:9px 4% 8px !important;
+   display:flex !important;
+   flex-wrap:wrap !important;
+   align-items:center !important;
+   justify-content:space-between !important;
+   gap:8px !important;
+ }
+ .topbar .logo{
+   order:1;
+   flex:1;
+   min-width:0;
+ }
+ .topbar .cart-btn{
+   order:2;
+   flex:0 0 auto;
+   display:flex;
+   align-items:center;
+   gap:5px;
+   padding:7px 11px;
+   border-radius:10px;
+ }
+ .topbar .main-nav{
+   order:3;
+   flex:0 0 100%;
+   width:100%;
+   display:flex !important;
+   justify-content:space-between;
+   align-items:center;
+   gap:5px !important;
+   padding:7px 0 2px;
+   border-top:1px solid #eee;
+ }
+ .topbar .main-nav a{
+   display:block;
+   white-space:nowrap;
+   font-size:11px !important;
+   line-height:1.5;
+ }
+ .hero-art{
+   opacity:.12 !important;
+ }
+ .whatsapp-float{
+   width:auto !important;
+   min-width:0 !important;
+   max-width:190px;
+   padding:10px 13px !important;
+   font-size:11px !important;
+   border-radius:12px !important;
+ }
+}
+@media(max-width:360px){
+ .topbar .main-nav a{font-size:9px !important}
+ .topbar .cart-btn{font-size:9px}
+ .logo-name{font-size:12px}
+}

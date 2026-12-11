@@ -260,14 +260,9 @@ function renderCart(){
      <span>المجموع</span>
      <strong>${cartTotal().toLocaleString('ar-DZ')} دج</strong>
     </div>
-    <button type="button" class="cart-whatsapp" ${cart.length?'':'disabled'}>
-     متابعة الاستفسار عبر واتساب
-    </button>
     <p class="cart-disclaimer">هذه سلة استفسار تجريبية وليست عملية شراء أو دفع إلكتروني.</p>
    </div>
   </div>`;
- const inquiryButton=modal.querySelector(".cart-whatsapp");
- if(inquiryButton) inquiryButton.addEventListener("click",()=>{alert("الزر يستجيب للضغط");sendCartInquiry();});
 }
 
 function changeCartQty(id,change){

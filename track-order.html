@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111014">
+<title>تتبع الاستفسار | SaberPlus</title>
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">
+    <span class="logo-icon">S+</span>
+    <span class="logo-name">SABER<span>PLUS</span></span>
+  </a>
+  <nav class="main-nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="index.html#products">المنتجات</a>
+  </nav>
+</header>
+
+<main class="page-container">
+  <section class="page-card">
+    <span class="section-kicker">SABERPLUS TRACKING</span>
+    <h1>تتبع <span>الاستفسار</span></h1>
+    <p>أدخل رقم التتبع الذي حصلت عليه بعد إرسال استفسارك.</p>
+
+    <form id="trackingForm">
+      <label for="trackingCode">رقم التتبع</label>
+      <input
+        id="trackingCode"
+        type="text"
+        placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        maxlength="36"
+        autocomplete="off"
+        required
+      >
+      <button type="submit" id="trackButton">البحث عن الاستفسار</button>
+    </form>
+
+    <p id="trackingMessage" role="status"></p>
+
+    <section id="trackingResult" hidden>
+      <h2>نتيجة التتبع</h2>
+      <p>الحالة: <strong id="orderStatus"></strong></p>
+      <p>تاريخ التسجيل: <strong id="orderDate"></strong></p>
+      <p>المجموع المسجل: <strong id="orderTotal"></strong></p>
+    </section>
+
+    <p class="independent-note">
+      SaberPlus متجر مستقل. هذه خدمة تتبع استفسارات وليست إثباتاً للدفع أو الشراء.
+    </p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const form = document.getElementById('trackingForm');
+const button = document.getElementById('trackButton');
+const message = document.getElementById('trackingMessage');
+const result = document.getElementById('trackingResult');
+
+const statusNames = {
+  new: 'جديد',
+  reviewing: 'قيد المراجعة',
+  confirmed: 'تم التأكيد',
+  completed: 'مكتمل',
+  cancelled: 'ملغى'
+};
+
+form.addEventListener('submit', async function(event) {
+  event.preventDefault();
+  result.hidden = true;
+
+  const code = document.getElementById('trackingCode').value.trim();
+
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(code)) {
+    message.textContent = 'رقم التتبع غير صالح. تحقق منه وحاول مجدداً.';
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = 'جارٍ البحث...';
+
+  try {
+    const {data, error} = await window.saberClient.rpc('lookup_order', {
+      p_tracking_code: code
+    });
+
+    if (error) throw error;
+
+    const order = Array.isArray(data) ? data[0] : data;
+
+    if (!order) {
+      message.textContent = 'لم يتم العثور على استفسار بهذا الرقم.';
+      return;
+    }
+
+    document.getElementById('orderStatus').textContent =
+      statusNames[order.status] || 'حالة غير معروفة';
+
+    document.getElementById('orderDate').textContent =
+      new Date(order.created_at).toLocaleString('ar-DZ');
+
+    document.getElementById('orderTotal').textContent =
+      Number(order.total).toLocaleString('ar-DZ') + ' دج';
+
+    result.hidden = false;
+    message.textContent = 'تم العثور على الاستفسار.';
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'تعذر الاتصال. حاول مرة أخرى لاحقاً.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

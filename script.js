@@ -260,7 +260,15 @@ function renderCart(){
      <span>المجموع</span>
      <strong>${cartTotal().toLocaleString('ar-DZ')} دج</strong>
     </div>
-    <p class="cart-disclaimer">هذه سلة استفسار تجريبية وليست عملية شراء أو دفع إلكتروني.</p>
+    <div class="cart-payment">
+     <h3>طريقة الدفع</h3>
+     <label class="cart-payment-option">
+      <input type="radio" name="cartPayment" value="ccp" checked disabled>
+      <span>CCP - بريد الجزائر</span>
+      <small>نسخة تجريبية، الدفع غير مفعّل حالياً</small>
+     </label>
+    </div>
+    <p class="cart-disclaimer">هذه سلة تجريبية وليست عملية شراء أو دفع إلكتروني. لا تحوّل أي أموال.</p>
    </div>
   </div>`;
 }

@@ -722,3 +722,196 @@ button:disabled{opacity:.5}
  .category-chip{padding:8px 12px;font-size:11px}
  .products-results-heading h2{font-size:19px}
 }
+
+/* ===== SABERPLUS PREMIUM PRODUCT CARDS ===== */
+#dynamic-products .cards{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:20px;
+ align-items:stretch;
+}
+#dynamic-products .store-product{
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+ padding:0 0 17px;
+ background:linear-gradient(160deg,#241d21,#171417);
+ border:1px solid #403136;
+ border-radius:17px;
+ overflow:hidden;
+ box-shadow:0 8px 24px #0004;
+ transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+#dynamic-products .store-product:hover{
+ transform:translateY(-5px);
+ border-color:#ff7042;
+ box-shadow:0 14px 32px #0007;
+}
+#dynamic-products .picture{
+ position:relative;
+ height:205px;
+ width:100%;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ background:linear-gradient(145deg,#382328,#171417);
+ border-bottom:1px solid #493238;
+ font-size:65px;
+}
+#dynamic-products .picture img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:transform .4s;
+}
+#dynamic-products .store-product:hover .picture img{
+ transform:scale(1.06);
+}
+#dynamic-products .store-product h3{
+ margin:15px 15px 5px;
+ min-height:25px;
+ font-size:15px;
+ line-height:1.7;
+ color:#fff;
+}
+#dynamic-products .product-link{
+ color:#fff;
+ text-decoration:none;
+}
+#dynamic-products .product-link:hover{color:#ff7042}
+#dynamic-products .store-product p{
+ margin:5px 15px;
+ color:#b9aaae;
+ font-size:11px;
+ line-height:1.8;
+}
+#dynamic-products .store-product p:nth-of-type(2){
+ display:-webkit-box;
+ -webkit-line-clamp:2;
+ -webkit-box-orient:vertical;
+ overflow:hidden;
+ min-height:38px;
+}
+#dynamic-products .stock-in,
+#dynamic-products .stock-out{
+ width:max-content;
+ margin:8px 15px 3px;
+ padding:5px 11px;
+ border-radius:20px;
+ font-size:10px;
+ font-weight:800;
+}
+#dynamic-products .stock-in{
+ background:#173b2c;
+ color:#78e0a8;
+}
+#dynamic-products .stock-out{
+ background:#451e20;
+ color:#ffaaaa;
+}
+#dynamic-products .old-price{
+ margin:9px 15px 0;
+ color:#9b8d91;
+ font-size:11px;
+ text-decoration:line-through;
+}
+#dynamic-products .sale-badge{
+ width:max-content;
+ margin:5px 15px;
+ padding:5px 10px;
+ background:#48231f;
+ color:#ff9475;
+ border-radius:7px;
+ font-size:10px;
+ font-weight:800;
+}
+#dynamic-products .store-product strong{
+ margin:10px 15px 12px;
+ color:#ff7042;
+ font-size:19px;
+ font-weight:900;
+}
+#dynamic-products .store-product .mainbtn{
+ display:block;
+ width:calc(100% - 30px);
+ box-sizing:border-box;
+ margin:7px 15px 0;
+ padding:11px 9px;
+ border:1px solid #633b36;
+ border-radius:9px;
+ background:#302126;
+ color:#fff;
+ text-align:center;
+ text-decoration:none;
+ font:inherit;
+ font-size:11px;
+ font-weight:800;
+ cursor:pointer;
+ transition:background .2s,border-color .2s;
+}
+#dynamic-products .store-product .mainbtn:hover{
+ background:#49302d;
+ border-color:#ff7042;
+}
+#dynamic-products .store-product .add-cart-btn{
+ background:linear-gradient(120deg,#ff7134,#e32d1e);
+ border-color:#ff7042;
+}
+#dynamic-products .store-product .add-cart-btn:hover{
+ background:#d92d18;
+}
+#dynamic-products .store-product .whatsapp-btn{
+ background:#173b2c;
+ border-color:#286647;
+ color:#9bf0bb;
+}
+#dynamic-products .store-product .whatsapp-btn:hover{
+ background:#20543a;
+}
+#dynamic-products .store-product button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+@media(max-width:760px){
+ #dynamic-products .cards{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+ }
+ #dynamic-products .picture{height:155px}
+ #dynamic-products .store-product h3{
+  margin:11px 10px 4px;
+  font-size:12px;
+ }
+ #dynamic-products .store-product p{
+  margin-right:10px;
+  margin-left:10px;
+  font-size:10px;
+ }
+ #dynamic-products .stock-in,
+ #dynamic-products .stock-out{
+  margin-right:10px;
+  margin-left:10px;
+ }
+ #dynamic-products .old-price,
+ #dynamic-products .sale-badge{
+  margin-right:10px;
+  margin-left:10px;
+ }
+ #dynamic-products .store-product strong{
+  margin-right:10px;
+  margin-left:10px;
+  font-size:16px;
+ }
+ #dynamic-products .store-product .mainbtn{
+  width:calc(100% - 20px);
+  margin-right:10px;
+  margin-left:10px;
+  padding:9px 5px;
+  font-size:10px;
+ }
+}
+@media(max-width:360px){
+ #dynamic-products .cards{gap:8px}
+ #dynamic-products .picture{height:125px}
+ #dynamic-products .store-product .mainbtn{font-size:9px}
+}

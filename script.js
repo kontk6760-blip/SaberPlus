@@ -18,14 +18,87 @@ function validImage(value){
   return ['http:','https:'].includes(u.protocol)?u.href:'';
  }catch(e){return '';}
 }
+
+let activeCategory = 'الكل';
+let productSearchQuery = '';
+
+function renderProductCards(){
+ const area = document.getElementById('dynamic-cards');
+ if(!area) return;
+
+ const q = productSearchQuery.trim().toLocaleLowerCase();
+
+ const filtered = cachedProducts.filter(p=>{
+  const matchesCategory = activeCategory === 'الكل' || p.category === activeCategory;
+  const text = [p.name,p.category,p.description].join(' ').toLocaleLowerCase();
+  return matchesCategory && (!q || text.includes(q));
+ });
+
+ if(!filtered.length){
+  area.innerHTML = '<div class="empty-state">لا توجد منتجات تطابق بحثك. جرّب كلمة أخرى أو تصنيفاً مختلفاً.</div>';
+  return;
+ }
+
+ area.innerHTML = filtered.map(p=>{
+  const image = validImage(p.photo);
+  return `<article class="store-product">
+   <div class="picture blue">${image?`<img src="${safe(image)}" alt="${safe(p.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`:'🎮'}</div>
+   <h3><a class="product-link" href="product.html?id=${encodeURIComponent(p.id)}">${safe(p.name)}</a></h3>
+   <p>${safe(p.category)}</p>
+   ${p.description?`<p>${safe(p.description)}</p>`:''}
+   ${p.available===false?'<span class="stock-out">غير متوفر حالياً</span>':'<span class="stock-in">متوفر</span>'}
+   ${Number(p.originalPrice)>Number(p.price)?`<p class="old-price">${Number(p.originalPrice).toLocaleString('ar-DZ')} دج</p><span class="sale-badge">عرض خاص</span>`:''}
+   <strong>${Number(p.price).toLocaleString('ar-DZ')} دج</strong>
+   <a class="mainbtn" href="product.html?id=${encodeURIComponent(p.id)}">تفاصيل المنتج</a>
+   ${p.available===false?'':`<button class="mainbtn add-cart-btn" onclick="addToCart('${safe(p.id)}')">أضف إلى السلة 🛒</button>`}
+   ${p.available===false?'<button class="mainbtn" disabled>غير متوفر</button>':`<button class="mainbtn whatsapp-btn" onclick="orderWhatsApp('${safe(p.id)}')">استفسر عبر WhatsApp</button>`}
+  </article>`;
+ }).join('');
+}
+
+function renderProductFilters(){
+ const categories = ['الكل', ...new Set(
+  cachedProducts.map(p=>String(p.category||'').trim()).filter(Boolean)
+ )];
+
+ const categoryArea = document.getElementById('product-categories');
+ if(!categoryArea) return;
+
+ categoryArea.innerHTML = categories.map(category=>
+  `<button type="button" class="category-chip ${category===activeCategory?'active':''}" data-category="${safe(category)}">${safe(category)}</button>`
+ ).join('');
+
+ categoryArea.querySelectorAll('.category-chip').forEach(button=>{
+  button.addEventListener('click',()=>{
+   activeCategory = button.dataset.category;
+   renderProductFilters();
+   renderProductCards();
+  });
+ });
+}
+
 async function loadProducts(){
  const areaOld=document.getElementById('dynamic-products');
- if(areaOld)areaOld.remove();
+ if(areaOld) areaOld.remove();
 
  const section=document.createElement('section');
  section.id='dynamic-products';
- section.innerHTML='<small>SABERPLUS COLLECTION</small><h2>منتجات المتجر</h2><div class="cards" id="dynamic-cards"><p>جاري تحميل المنتجات...</p></div>';
+ section.innerHTML=`
+  <div class="products-tools">
+   <label class="search-box">
+    <span>⌕</span>
+    <input id="product-search" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج">
+   </label>
+   <div class="category-heading">تصفح حسب التصنيف</div>
+   <div class="category-list" id="product-categories"></div>
+  </div>
+  <div class="products-results-heading">
+   <h2>منتجات المتجر</h2>
+   <span id="products-result-count"></span>
+  </div>
+  <div class="cards" id="dynamic-cards"><p>جاري تحميل المنتجات...</p></div>`;
  $('products').appendChild(section);
+
  const area=document.getElementById('dynamic-cards');
 
  try{
@@ -37,37 +110,43 @@ async function loadProducts(){
   }
   const {data,error}=await window.saberClient.from('products')
    .select('*').eq('published',true).order('created_at',{ascending:false});
-  if(error)throw error;
+  if(error) throw error;
+
   cachedProducts=(data||[]).map(p=>({
    id:p.id,name:p.name,category:p.category,description:p.description,
    price:p.price,originalPrice:p.original_price,
    photo:p.image_url,available:p.available
   }));
+
   syncCartWithProducts();
+
+  const searchInput=document.getElementById('product-search');
+  if(searchInput){
+   searchInput.addEventListener('input',()=>{
+    productSearchQuery=searchInput.value;
+    renderProductCards();
+   });
+  }
+
   if(!cachedProducts.length){
-   area.innerHTML='<p>لا توجد منتجات منشورة حالياً.</p>';
+   document.getElementById('product-categories').innerHTML='';
+   area.innerHTML='<div class="empty-state">لا توجد منتجات منشورة حالياً.</div>';
    return;
   }
-  area.innerHTML=cachedProducts.map(p=>{
-   const image=validImage(p.photo);
-   return `<article class="store-product">
-    <div class="picture blue">${image?`<img src="${safe(image)}" alt="${safe(p.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`:'🎮'}</div>
-    <h3><a class="product-link" href="product.html?id=${encodeURIComponent(p.id)}">${safe(p.name)}</a></h3>
-    <p>${safe(p.category)}</p>
-    ${p.description?`<p>${safe(p.description)}</p>`:''}
-    ${p.available===false?'<span class="stock-out">غير متوفر حالياً</span>':'<span class="stock-in">متوفر</span>'}
-    ${Number(p.originalPrice)>Number(p.price)?`<p class="old-price">${Number(p.originalPrice).toLocaleString('ar-DZ')} دج</p><span class="sale-badge">عرض خاص</span>`:''}
-    <strong>${Number(p.price).toLocaleString('ar-DZ')} دج</strong>
-    <a class="mainbtn" href="product.html?id=${encodeURIComponent(p.id)}">تفاصيل المنتج</a>
-    ${p.available===false?'':`<button class="mainbtn add-cart-btn" onclick="addToCart('${safe(p.id)}')">أضف إلى السلة 🛒</button>`}
-    ${p.available===false?'<button class="mainbtn" disabled>غير متوفر</button>':`<button class="mainbtn whatsapp-btn" onclick="orderWhatsApp('${safe(p.id)}')">اطلب الآن عبر WhatsApp</button>`}
-   </article>`;
-  }).join('');
+
+  activeCategory='الكل';
+  productSearchQuery='';
+  renderProductFilters();
+  renderProductCards();
+
+  const count=document.getElementById('products-result-count');
+  if(count) count.textContent=`${cachedProducts.length} منتج`;
  }catch(e){
   console.error(e);
-  area.innerHTML='<p>تعذر تحميل المنتجات. تحقق من الاتصال وإعدادات قاعدة البيانات.</p>';
+  area.innerHTML='<div class="empty-state">تعذر تحميل المنتجات. تحقق من الاتصال وإعدادات قاعدة البيانات.</div>';
  }
 }
+
 function orderWhatsApp(id){
  const p=cachedProducts.find(x=>String(x.id)===String(id));
  if(!p){alert('لم يتم العثور على المنتج. أعد تحميل الصفحة وانتظر ظهور المنتجات.');return;}

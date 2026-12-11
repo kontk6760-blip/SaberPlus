@@ -623,3 +623,102 @@ button:disabled{opacity:.5}
  .cards{gap:9px}
  .store-product .mainbtn{font-size:9px}
 }
+
+
+/* ===== PRODUCT SEARCH AND CATEGORY FILTERS ===== */
+.products-tools{
+ margin:10px 0 24px;
+ padding:18px;
+ background:#1b171a;
+ border:1px solid #382d30;
+ border-radius:16px;
+}
+.search-box{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ max-width:560px;
+ min-height:48px;
+ padding:0 15px;
+ background:#100e11;
+ border:1px solid #493238;
+ border-radius:11px;
+ color:#ff7042;
+}
+.search-box>span{font-size:27px}
+.search-box input{
+ width:100%;
+ min-width:0;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:#fff;
+ font:inherit;
+ font-size:14px;
+}
+.search-box input::placeholder{color:#96898d}
+.category-heading{
+ margin:18px 0 11px;
+ color:#eee2e2;
+ font-size:13px;
+ font-weight:800;
+}
+.category-list{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+}
+.category-chip{
+ padding:9px 17px;
+ border:1px solid #493238;
+ border-radius:30px;
+ background:#251d21;
+ color:#d6c9ca;
+ font:inherit;
+ font-size:12px;
+ cursor:pointer;
+ transition:.2s;
+}
+.category-chip:hover{
+ border-color:#ff7042;
+ color:#fff;
+}
+.category-chip.active{
+ border-color:#ff6335;
+ background:linear-gradient(120deg,#ff6335,#d92d18);
+ color:#fff;
+ box-shadow:0 5px 15px #ed492d30;
+}
+.products-results-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin:24px 0 15px;
+}
+.products-results-heading h2{
+ margin:0;
+ color:#fff;
+ font-size:22px;
+}
+.products-results-heading span{
+ color:#ff7042;
+ font-size:12px;
+}
+#dynamic-products>small{color:#ff7042}
+#dynamic-products>.cards{margin-top:10px}
+#dynamic-products .empty-state{
+ grid-column:1/-1;
+ padding:28px 15px;
+ text-align:center;
+ border:1px dashed #594044;
+ border-radius:13px;
+ background:#1b171a;
+ color:#c7b8bb;
+}
+@media(max-width:600px){
+ .products-tools{padding:13px}
+ .category-list{gap:7px}
+ .category-chip{padding:8px 12px;font-size:11px}
+ .products-results-heading h2{font-size:19px}
+}

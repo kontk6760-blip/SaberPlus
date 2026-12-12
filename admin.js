@@ -159,7 +159,7 @@ async function saveProduct() {
       original_price:originalPrice,
       image_url:imageUrl,
       available:$('availability').value === 'true',
-      published:true
+      published:$('published').value === 'true'
     };
 
     let result;
@@ -194,6 +194,7 @@ function editProduct(id) {
   $('price').value = p.price ?? '';
   $('originalPrice').value = p.original_price || '';
   $('availability').value = p.available === false ? 'false':'true';
+  $('published').value = p.published === true ? 'true':'false';
   $('description').value = p.description || '';
   $('photoFile').value = '';
   $('photoPreview').style.display = p.image_url ? 'block':'none';

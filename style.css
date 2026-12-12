@@ -1123,3 +1123,31 @@ button:disabled{opacity:.5}
   border-bottom: 1px solid #493238;
   padding-bottom: 10px;
 }
+
+/* SaberPlus payment cards - red premium */
+.cart-modal .cart-dialog .cart-payment-option {
+  display: grid !important;
+  grid-template-columns: 22px minmax(0,1fr) !important;
+  border: 3px solid #ff4b24 !important;
+  border-right: 7px solid #ff4b24 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(135deg,#351b1b,#171114) !important;
+  padding: 17px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 5px 18px #ff4b2440 !important;
+}
+.cart-modal .cart-dialog .cart-payment-option span {
+  color: #fff !important;
+  font-weight: 900 !important;
+  font-size: 16px !important;
+}
+.cart-modal .cart-dialog .cart-payment-option small {
+  color: #ffc0ad !important;
+}
+.cart-modal .cart-dialog .cart-payment-option input {
+  accent-color: #ff4b24 !important;
+}
+.cart-modal .cart-dialog .cart-payment h3 {
+  color: #ff6242 !important;
+  font-weight: 900 !important;
+}

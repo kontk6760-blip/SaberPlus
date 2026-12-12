@@ -49,6 +49,7 @@ async function loadAdminProducts() {
 }
 window.loadAdminProducts = loadAdminProducts;
 
+window.newProduct = newProduct;
 function newProduct() {
   $('editId').value = '';
   $('name').value = '';
@@ -64,6 +65,7 @@ function newProduct() {
   $('editor').style.display = 'block';
 }
 
+window.closeEditor = closeEditor;
 function closeEditor() {
   $('editor').style.display = 'none';
 }
@@ -184,6 +186,7 @@ async function saveProduct() {
   }
 }
 
+window.editProduct = editProduct;
 function editProduct(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;

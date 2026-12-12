@@ -128,6 +128,7 @@ async function uploadPhoto(file) {
   return data.publicUrl;
 }
 
+window.saveProduct = saveProduct;
 async function saveProduct() {
   const name = $('name').value.trim();
   const price = Number($('price').value);

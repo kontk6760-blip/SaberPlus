@@ -1084,3 +1084,42 @@ button:disabled{opacity:.5}
   background: #241c20;
   border-radius: 9px;
 }
+
+/* SaberPlus premium payment cards */
+.cart-dialog .cart-payment-option {
+  background: linear-gradient(135deg, #211719, #301b1b) !important;
+  border: 1.5px solid #ff6335 !important;
+  border-right: 4px solid #ff4b24 !important;
+  border-radius: 14px !important;
+  padding: 16px !important;
+  margin-bottom: 13px !important;
+  box-shadow: 0 4px 16px rgba(255, 75, 36, .13);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.cart-dialog .cart-payment-option:has(input:checked) {
+  border-color: #ff7042 !important;
+  box-shadow: 0 0 0 2px rgba(255, 99, 53, .15),
+              0 6px 20px rgba(255, 75, 36, .18);
+}
+
+.cart-dialog .cart-payment-option span {
+  color: #fff !important;
+  font-size: 15px !important;
+}
+
+.cart-dialog .cart-payment-option small {
+  color: #ffb39d !important;
+  font-size: 12px !important;
+}
+
+.cart-dialog .cart-payment-option input {
+  accent-color: #ff4b24;
+}
+
+.cart-dialog .cart-payment h3 {
+  color: #ff7042 !important;
+  font-weight: 800;
+  border-bottom: 1px solid #493238;
+  padding-bottom: 10px;
+}
